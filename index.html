@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080808">
+<title>Blenda 💪</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080808; --bg2:#0b0b0b; --bg3:#0f0f0f;
+  --b:#181818; --b2:#1e1e1e;
+  --red:#FF6B6B; --yel:#FFE66D; --teal:#4ECDC4;
+  --pur:#C77DFF; --grn:#39FF14; --blu:#A8EDEA; --ora:#F7971E;
+  --txt:#f0f0f0; --mut:#555; --dim:#2a2a2a;
+  --mono:'Space Mono',monospace; --sans:'DM Sans',sans-serif; --dsp:'Bebas Neue',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);padding-bottom:80px;min-height:100vh}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:#222;border-radius:4px}
+button{cursor:pointer}
+select,input{font-family:var(--mono)}
+input::placeholder{color:#252525}
+select option{background:#111}
+.hidden{display:none!important}
+.page{max-width:820px;margin:0 auto;padding:18px 14px 0}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#090909;border-top:1px solid #141414;display:flex}
+.nav button{flex:1;padding:12px 4px 16px;border:none;background:transparent;color:#333;font-size:10px;font-family:var(--mono);display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s}
+.nav button.on{color:var(--red)}
+.nav-ic{font-size:20px}
+
+/* HEADER */
+.hdr{background:#090909;border-bottom:1px solid #111;padding:24px 14px 18px}
+.hdr-inner{max-width:820px;margin:0 auto}
+.hdr-tag{font-size:10px;color:#1e1e1e;font-family:var(--mono);letter-spacing:.3em;margin-bottom:4px}
+.hdr-title{font-family:var(--dsp);font-size:clamp(42px,9vw,76px);line-height:.95;margin-bottom:12px}
+.hdr-title span{-webkit-text-stroke:2px var(--red);color:transparent}
+.hdr-pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;background:#0f0f0f;border:1px solid #181818;border-radius:8px;padding:6px 10px}
+.pill .pl{font-size:8px;color:var(--dim);font-family:var(--mono);letter-spacing:.1em}
+.pill .pv{font-size:11px;color:var(--mut)}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--b);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.card-hdr{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.card-hdr:hover{background:rgba(255,255,255,.02)}
+.card-body{border-top:1px solid var(--b)}
+.cico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.chev{font-size:11px;opacity:.4;transition:transform .3s}
+.chev.op{transform:rotate(180deg)}
+.dsp{font-family:var(--dsp)}
+.mono{font-family:var(--mono)}
+
+/* TABS */
+.tabs{display:flex;gap:5px;background:var(--bg2);padding:5px;border-radius:12px;border:1px solid var(--b);margin-bottom:16px}
+.tabs button{flex:1;padding:8px 3px;border-radius:8px;border:none;background:transparent;color:#333;font-size:9px;font-family:var(--mono);font-weight:700;transition:all .2s;letter-spacing:.02em}
+.tabs button.on{background:var(--grn);color:#000}
+
+/* TABLE */
+.etable{width:100%;border-collapse:collapse}
+.etable th{text-align:left;padding:8px 10px;color:#333;font-size:9px;font-family:var(--mono);letter-spacing:.12em;border-bottom:2px solid}
+.etable td{padding:10px 10px;border-bottom:1px solid #111;vertical-align:middle}
+.etable tr:hover td{background:#121212}
+.w-inp{width:56px;background:#0a0a0a;border:1px solid #222;border-radius:6px;text-align:center;padding:5px 3px;font-size:12px;font-family:var(--mono);outline:none;transition:border-color .2s}
+
+/* WEEK GRID */
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wday{display:flex;flex-direction:column;gap:3px}
+.wday-lbl{text-align:center;font-size:9px;font-family:var(--mono)}
+.wday-num{text-align:center;font-size:10px;font-family:var(--mono)}
+.wday-sel{width:100%;appearance:none;text-align:center;padding:6px 1px;font-size:8px;font-family:var(--mono);font-weight:700;border-radius:7px;outline:none}
+
+/* MACRO */
+.mbar{margin-bottom:9px}
+.mbar-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.mbar-track{height:5px;background:#151515;border-radius:3px;overflow:hidden}
+.mbar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.sbox{text-align:center;background:#111;border-radius:8px;padding:8px 5px}
+.sval{font-family:var(--dsp);font-size:20px;line-height:1}
+.slbl{font-size:8px;color:var(--dim);font-family:var(--mono);margin-top:1px;letter-spacing:.06em}
+
+/* LOG */
+.log-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid #111;cursor:pointer;transition:background .15s}
+.log-item:hover{background:#111}
+.log-check{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.log-sel{width:100%;background:#0d0d0d;border-radius:8px;padding:9px 11px;font-size:12px;font-family:var(--mono);outline:none;appearance:none;border:1px solid}
+
+/* CONV TABLE */
+.conv{display:grid;grid-template-columns:1fr 80px 80px 70px;gap:0;border-bottom:1px solid #111}
+.conv-hdr{background:#0a0a0a;font-size:9px;color:var(--dim);font-family:var(--mono);letter-spacing:.1em}
+.conv span{padding:9px 10px;font-size:11px;display:flex;align-items:center}
+
+/* SHARE */
+.share-pre{background:#080808;padding:13px;font-size:10px;color:#3a3a3a;font-family:var(--mono);line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow-y:auto}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-tag">SMARTFIT LIMA · HIPERTROFIA · 2025</div>
+    <h1 class="hdr-title">RUTINA <span>BLENDA</span></h1>
+    <div class="hdr-pills">
+      <div class="pill"><span>⚗️</span><div><div class="pl">CREATINA</div><div class="pv">5g/día</div></div></div>
+      <div class="pill"><span>🦵</span><div><div class="pl">PIERNAS</div><div class="pv">2×/sem</div></div></div>
+      <div class="pill"><span>💊</span><div><div class="pl">TOPIRAMATO</div><div class="pv">hidratación extra</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: RUTINA -->
+<div id="pg-rutina" class="page">
+
+  <!-- Calendar -->
+  <div class="card" style="margin-bottom:10px">
+    <div class="card-hdr" onclick="tog('cal-b','cal-c')">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cico" style="background:#FF6B6B15;border:1px solid #FF6B6B28">📅</div>
+        <div>
+          <div class="dsp" style="font-size:19px;letter-spacing:.06em;line-height:1">MI SEMANA</div>
+          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:2px" id="wk-label"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="sbox" style="background:#FF6B6B15;border:1px solid #FF6B6B25;min-width:44px">
+          <div class="sval" style="color:var(--red);font-size:18px" id="wk-count">0</div>
+          <div class="slbl">DÍAS</div>
+        </div>
+        <div class="chev" id="cal-c">▼</div>
+      </div>
+    </div>
+    <div id="cal-b" class="card-body hidden">
+      <div style="padding:11px 13px 8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <button onclick="wkNav(-1)" style="background:#111;border:1px solid var(--b2);border-radius:7px;color:var(--mut);padding:5px 12px;font-size:12px">← ant</button>
+          <button onclick="wkNav(0)" id="btn-hoy" style="background:#111;border:1px solid var(--b2);border-radius:7px;color:#444;padding:5px 12px;font-size:11px;font-family:var(--mono)">HOY</button>
+          <button onclick="wkNav(1)" style="background:#111;border:1px solid var(--b2);border-radius:7px;color:var(--mut);padding:5px 12px;font-size:12px">sig →</button>
+        </div>
+        <div class="wgrid" id="wk-grid"></div>
+      </div>
+      <div style="padding:5px 13px 11px;text-align:center">
+        <span class="mono" style="font-size:9px;color:#1e1e1e">Elige qué entrenamiento hiciste cada día</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share -->
+  <div class="card" style="margin-bottom:10px;border-color:#39FF1425">
+    <div class="card-hdr" onclick="tog('share-b','share-c');buildReport()">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cico" style="background:#39FF1415;border:1px solid #39FF1428">📤</div>
+        <div>
+          <div class="dsp" style="font-size:17px;color:var(--grn);letter-spacing:.06em;line-height:1">COMPARTIR CON CLAUDE</div>
+          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:2px">Genera reporte de progreso</div>
+        </div>
+      </div>
+      <div class="chev" id="share-c">▼</div>
+    </div>
+    <div id="share-b" class="card-body hidden">
+      <pre class="share-pre" id="share-txt"></pre>
+      <div style="padding:10px 13px;border-top:1px solid #111">
+        <button id="copy-btn" onclick="copyRep()" style="width:100%;padding:11px;border-radius:8px;border:none;background:#39FF1420;color:var(--grn);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.05em">COPIAR REPORTE</button>
+      </div>
+      <div style="padding:0 13px 11px"><span class="mono" style="font-size:10px;color:#222">Copia → pega en el chat con Claude 💬</span></div>
+    </div>
+  </div>
+
+  <!-- Warmup -->
+  <div class="card" style="margin-bottom:10px">
+    <div class="card-hdr" onclick="tog('wu-b','wu-c')">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cico" style="background:#39FF1415;border:1px solid #39FF1428">🔥</div>
+        <div>
+          <div class="dsp" style="font-size:19px;letter-spacing:.06em;line-height:1">CALENTAMIENTO</div>
+          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:2px">5 min · antes de cada sesión</div>
+        </div>
+      </div>
+      <div class="chev" id="wu-c">▼</div>
+    </div>
+    <div id="wu-b" class="card-body hidden">
+      <div style="display:flex;border-bottom:1px solid #141414">
+        <button id="wu-btn-u" onclick="wuTab('u')" style="flex:1;padding:8px;border:none;background:#39FF1410;border-bottom:2px solid var(--grn);color:var(--grn);font-size:12px;font-weight:700">💪 Upper</button>
+        <button id="wu-btn-l" onclick="wuTab('l')" style="flex:1;padding:8px;border:none;background:transparent;border-bottom:2px solid transparent;color:#333;font-size:12px;font-weight:700">🦵 Piernas</button>
+      </div>
+      <div id="wu-upper"></div>
+      <div id="wu-legs" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Plan selector -->
+  <div style="display:flex;gap:8px;margin-bottom:13px">
+    <button id="btn-p3" onclick="setPlan(3)" style="padding:10px 20px;border-radius:10px;border:none;background:var(--red);color:#000;font-family:var(--dsp);font-size:19px;letter-spacing:.1em">3 DÍAS / SEM</button>
+    <button id="btn-p4" onclick="setPlan(4)" style="padding:10px 20px;border-radius:10px;border:1px solid #1a1a1a;background:#0d0d0d;color:#333;font-family:var(--dsp);font-size:19px;letter-spacing:.1em">4 DÍAS / SEM</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap">
+    <div style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;font-size:10px;font-family:var(--mono);background:#FFE66D10;border:1px solid #FFE66D22;color:var(--yel)">🦵 2× Piernas</div>
+    <div id="upper-badge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;font-size:10px;font-family:var(--mono);background:#FF6B6B10;border:1px solid #FF6B6B22;color:var(--red)">💪 1× Upper</div>
+    <div style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;font-size:10px;font-family:var(--mono);background:#4ECDC410;border:1px solid #4ECDC422;color:var(--teal)">✅ 6 ejercicios</div>
+  </div>
+
+  <!-- Day cards -->
+  <div id="day-cards"></div>
+</div>
+
+<!-- PAGE: NUTRICIÓN -->
+<div id="pg-nut" class="page hidden">
+  <!-- Macro target banner -->
+  <div class="card" style="margin-bottom:12px">
+    <div style="padding:13px 14px">
+      <div class="mono" style="font-size:9px;color:var(--dim);letter-spacing:.2em;margin-bottom:9px">META DIARIA · RECOMPOSICIÓN CORPORAL</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
+        <div class="sbox"><div class="sval" style="color:#fff;font-size:18px">1950</div><div class="mono" style="font-size:7px;color:#333">kcal</div><div class="slbl">CALORÍAS</div></div>
+        <div class="sbox"><div class="sval" style="color:var(--red)">125g</div><div class="slbl">PROTEÍNA</div></div>
+        <div class="sbox"><div class="sval" style="color:var(--yel)">210g</div><div class="slbl">CARBOS</div></div>
+        <div class="sbox"><div class="sval" style="color:var(--blu)">60g</div><div class="slbl">GRASAS</div></div>
+      </div>
+      <div class="mono" style="font-size:10px;color:#2a2a2a">~1.8g proteína/kg · IsoXP cubre el gap ✓</div>
+    </div>
+  </div>
+
+  <!-- Nut tabs -->
+  <div class="tabs" id="nut-tabs">
+    <button class="on" onclick="nutTab('log',this)">📓 Mi Día</button>
+    <button onclick="nutTab('plan',this)">🍽️ Plan</button>
+    <button onclick="nutTab('pesos',this)">⚖️ Pesos</button>
+    <button onclick="nutTab('reglas',this)">📌 Reglas</button>
+  </div>
+
+  <!-- TAB: MI DÍA -->
+  <div id="nt-log">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
+      <button onclick="logNav(-1)" style="background:#111;border:1px solid var(--b2);border-radius:9px;color:var(--mut);padding:8px 15px;font-size:14px">←</button>
+      <div style="text-align:center">
+        <div class="dsp" style="font-size:22px;letter-spacing:.06em" id="log-dlabel"></div>
+        <div class="mono" style="font-size:10px;color:var(--dim)" id="log-dsub"></div>
+      </div>
+      <button onclick="logNav(1)" id="log-next" style="background:#111;border:1px solid var(--b2);border-radius:9px;color:var(--mut);padding:8px 15px;font-size:14px">→</button>
+    </div>
+    <!-- Summary -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="padding:11px 13px">
+        <div class="mono" style="font-size:9px;color:var(--dim);letter-spacing:.15em;margin-bottom:9px">RESUMEN DEL DÍA</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px" id="log-macros"></div>
+        <div id="log-bars"></div>
+      </div>
+    </div>
+    <div id="log-cards"></div>
+  </div>
+
+  <!-- TAB: PLAN -->
+  <div id="nt-plan" class="hidden">
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px" id="prot-rot"></div>
+    <div id="plan-cards"></div>
+  </div>
+
+  <!-- TAB: PESOS -->
+  <div id="nt-pesos" class="hidden">
+    <div style="padding:11px 13px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;margin-bottom:12px">
+      <div class="mono" style="font-size:11px;color:var(--yel);font-weight:700;margin-bottom:5px">⚠️ LA REGLA MÁS IMPORTANTE</div>
+      <div style="font-size:12px;color:var(--mut);line-height:1.7">Arroz y fideos <strong style="color:#fff">TRIPLICAN y DUPLICAN</strong> su peso al cocinar. Si pesas el arroz ya cocido te estás comiendo mucho menos de lo que crees. El pollo y la carne pierden un <strong style="color:#fff">25–30%</strong> al cocinarse.</div>
+    </div>
+
+    <!-- Proteínas -->
+    <div class="mono" style="font-size:10px;color:var(--dim);letter-spacing:.15em;margin-bottom:8px;padding:0 2px">PROTEÍNAS</div>
+    <div id="prot-pesos"></div>
+
+    <!-- Carbos -->
+    <div class="mono" style="font-size:10px;color:var(--dim);letter-spacing:.15em;margin:14px 0 8px;padding:0 2px">CARBOHIDRATOS</div>
+    <div id="carb-pesos"></div>
+
+    <!-- Cheat sheet -->
+    <div class="mono" style="font-size:10px;color:var(--dim);letter-spacing:.15em;margin:14px 0 8px;padding:0 2px">CHEAT SHEET — MEMORIZA ESTO</div>
+    <div class="card" id="cheat-card"></div>
+  </div>
+
+  <!-- TAB: REGLAS -->
+  <div id="nt-reglas" class="hidden" id="reglas-cards"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <button class="on" onclick="showPg('rutina',this)"><span class="nav-ic">🏋️</span>RUTINA</button>
+  <button onclick="showPg('nut',this)"><span class="nav-ic">🥗</span>NUTRICIÓN</button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+
+const PLANS = {
+  3:[
+    {id:'A',nom:'UPPER BODY',sub:'Pecho · Hombros · Espalda · Brazos',col:'#FF6B6B',dur:'~60 min',ser:'21 series',badge:null,
+     nota:'Compuestos primero, aislamiento al final. Un ejercicio por función.',
+     ej:[
+      {m:'Press de Pecho (máquina)',ic:'🏋️',s:'4',r:'10–12',f:'Empuje horizontal'},
+      {m:'Press de Hombros (máquina)',ic:'⬆️',s:'3',r:'10–12',f:'Empuje vertical'},
+      {m:'Jalón al Pecho (Lat Pulldown)',ic:'⬇️',s:'4',r:'10–12',f:'Jalar vertical'},
+      {m:'Remo en Máquina',ic:'🚣',s:'4',r:'10–12',f:'Jalar horizontal'},
+      {m:'Curl Bíceps (máquina)',ic:'🔁',s:'3',r:'12–15',f:'Aislamiento bíceps'},
+      {m:'Extensión Tríceps (cable)',ic:'📎',s:'3',r:'12–15',f:'Aislamiento tríceps'},
+    ]},
+    {id:'B',nom:'PIERNAS A',sub:'Cuádriceps · Glúteos (dominante rodilla)',col:'#FFE66D',dur:'~65 min',ser:'22 series',badge:'🍑',
+     nota:'Hip Thrust al final — el glúteo rinde más cuando los cuádriceps ya cedieron.',
+     ej:[
+      {m:'Smith Machine (sentadilla)',ic:'🏗️',s:'4',r:'10–12',f:'Compuesto quad'},
+      {m:'Prensa de Piernas',ic:'🦵',s:'4',r:'12–15',f:'Compuesto quad'},
+      {m:'Hip Thrust / Glute Bridge',ic:'🍑',s:'4',r:'12–15',f:'Glúteo dominante cadera'},
+      {m:'Extensión de Piernas',ic:'↗️',s:'3',r:'15',f:'Aislamiento quad'},
+      {m:'Abductor Machine',ic:'🔀',s:'4',r:'15–20',f:'Abductor / glúteo med'},
+      {m:'Elevación de Talones (máquina)',ic:'👟',s:'3',r:'20',f:'Pantorrillas'},
+    ]},
+    {id:'C',nom:'PIERNAS B',sub:'Isquiotibiales · Glúteos (dominante cadera)',col:'#4ECDC4',dur:'~60 min',ser:'21 series',badge:'🦴',
+     nota:'Otro ángulo del glúteo. Piernas A + B = glúteo completo.',
+     ej:[
+      {m:'Romanian Deadlift (mancuerna)',ic:'🦴',s:'4',r:'10–12',f:'Compuesto isquios'},
+      {m:'Curl de Piernas (tumbada)',ic:'〰️',s:'4',r:'12–15',f:'Aislamiento isquios'},
+      {m:'Hip Thrust / Glute Bridge',ic:'🍑',s:'4',r:'12–15',f:'Glúteo dominante cadera'},
+      {m:'Sentadilla Búlgara (mancuerna)',ic:'🏋️‍♀️',s:'3',r:'10 c/lado',f:'Unilateral quad/glúteo'},
+      {m:'Cable Kickback (glúteo)',ic:'🔗',s:'3',r:'15 c/lado',f:'Aislamiento glúteo'},
+      {m:'Aductor Machine',ic:'🔄',s:'3',r:'15–20',f:'Aductor interno'},
+    ]},
+  ],
+  4:[
+    {id:'1',nom:'UPPER A',sub:'Pecho · Hombros · Tríceps',col:'#FF6B6B',dur:'~55 min',ser:'20 series',badge:null,
+     nota:'Pecho primero cuando tienes más energía.',
+     ej:[
+      {m:'Press de Pecho (máquina)',ic:'🏋️',s:'4',r:'10–12',f:'Empuje horizontal'},
+      {m:'Pec Deck / Mariposa',ic:'🦋',s:'3',r:'12–15',f:'Aislamiento pecho'},
+      {m:'Press de Hombros (máquina)',ic:'⬆️',s:'4',r:'10–12',f:'Empuje vertical'},
+      {m:'Elevaciones Laterales (mancuerna)',ic:'🏋️‍♀️',s:'3',r:'15',f:'Aislamiento hombro'},
+      {m:'Cable Cruce (bajo)',ic:'🔗',s:'3',r:'15',f:'Pecho inferior'},
+      {m:'Extensión Tríceps (cable)',ic:'📎',s:'3',r:'12–15',f:'Aislamiento tríceps'},
+    ]},
+    {id:'2',nom:'LOWER A',sub:'Cuádriceps · Glúteos (dominante rodilla)',col:'#FFE66D',dur:'~65 min',ser:'22 series',badge:'🍑',
+     nota:'Hip Thrust es el rey del glúteo — no lo saltes aunque estés cansada.',
+     ej:[
+      {m:'Smith Machine (sentadilla)',ic:'🏗️',s:'4',r:'10–12',f:'Compuesto quad'},
+      {m:'Prensa de Piernas',ic:'🦵',s:'4',r:'12–15',f:'Compuesto quad'},
+      {m:'Hip Thrust / Glute Bridge',ic:'🍑',s:'4',r:'12–15',f:'Glúteo dominante cadera'},
+      {m:'Extensión de Piernas',ic:'↗️',s:'3',r:'15',f:'Aislamiento quad'},
+      {m:'Abductor Machine',ic:'🔀',s:'4',r:'15–20',f:'Abductor / glúteo med'},
+      {m:'Elevación de Talones (máquina)',ic:'👟',s:'3',r:'20',f:'Pantorrillas'},
+    ]},
+    {id:'3',nom:'UPPER B',sub:'Espalda · Bíceps · Hombro posterior',col:'#4ECDC4',dur:'~55 min',ser:'20 series',badge:null,
+     nota:'Lat pulldown y face pull dan más shape en mujeres — priórizalos.',
+     ej:[
+      {m:'Jalón al Pecho (Lat Pulldown)',ic:'⬇️',s:'4',r:'10–12',f:'Jalar vertical'},
+      {m:'Remo en Máquina',ic:'🚣',s:'4',r:'10–12',f:'Jalar horizontal'},
+      {m:'Remo con Mancuerna (unilateral)',ic:'🏋️‍♀️',s:'3',r:'12 c/lado',f:'Remo unilateral'},
+      {m:'Face Pull (cable)',ic:'🎯',s:'3',r:'15',f:'Hombro posterior'},
+      {m:'Curl Bíceps (máquina)',ic:'🔁',s:'3',r:'12–15',f:'Aislamiento bíceps'},
+      {m:'Curl Bíceps (mancuerna)',ic:'💪',s:'3',r:'12',f:'Bíceps alterno'},
+    ]},
+    {id:'4',nom:'LOWER B',sub:'Isquiotibiales · Glúteos (dominante cadera)',col:'#C77DFF',dur:'~60 min',ser:'21 series',badge:'🦴',
+     nota:'Lower A + B = piernas completas desde todos los ángulos.',
+     ej:[
+      {m:'Romanian Deadlift (mancuerna)',ic:'🦴',s:'4',r:'10–12',f:'Compuesto isquios'},
+      {m:'Curl de Piernas (tumbada)',ic:'〰️',s:'4',r:'12–15',f:'Aislamiento isquios'},
+      {m:'Hip Thrust / Glute Bridge',ic:'🍑',s:'4',r:'12–15',f:'Glúteo dominante cadera'},
+      {m:'Sentadilla Búlgara (mancuerna)',ic:'🏋️‍♀️',s:'3',r:'10 c/lado',f:'Unilateral quad/glúteo'},
+      {m:'Cable Kickback (glúteo)',ic:'🔗',s:'3',r:'15 c/lado',f:'Aislamiento glúteo'},
+      {m:'Aductor Machine',ic:'🔄',s:'3',r:'15–20',f:'Aductor interno'},
+    ]},
+  ]
+};
+
+const WARMUP = {
+  u:[
+    {n:'Caminadora / bici suave',d:'5 min',i:'🚶‍♀️'},
+    {n:'Círculos de hombros hacia adelante y atrás',d:'30 seg',i:'🔄'},
+    {n:'Apertura de pecho con brazos extendidos',d:'20 reps',i:'🦅'},
+    {n:'Rotación de torso de pie',d:'20 reps',i:'🌀'},
+    {n:'Band pull-apart (o sin liga)',d:'15 reps',i:'↔️'},
+  ],
+  l:[
+    {n:'Caminadora o bici suave',d:'5 min',i:'🚶‍♀️'},
+    {n:'Hip circles — círculos de cadera',d:'30 seg c/lado',i:'🔄'},
+    {n:'Sentadilla en el aire (bodyweight)',d:'15 reps',i:'⬇️'},
+    {n:'Glute bridge sin peso',d:'15 reps',i:'🍑'},
+    {n:'Estocadas caminando',d:'10 reps c/lado',i:'🚀'},
+  ]
+};
+
+const MEALS = [
+  {id:'shake',hora:'8:00 – 9:00 AM',nom:'SHAKE DE MAÑANA',ic:'🥤',col:'#C77DFF',creat:true,
+   inst:'Mezcla en shaker con agua. Pesa la avena en seco ANTES de echar al vaso.',
+   tot:{p:32,c:43,g:4,k:338},
+   items:[
+    {n:'IsoXP',med:'1 scoop = 35g de polvo',p:25,c:3,g:1,k:118,tip:'Pesa una vez para saber cuánto es 1 scoop tuyo'},
+    {n:'Avena en hojuelas',med:'60g en seco (cruda, directo al vaso)',p:7,c:40,g:3,k:212,tip:'Sin cocinar'},
+    {n:'Creatina',med:'5g = 1 cucharadita de té al ras',p:0,c:0,g:0,k:0,tip:'Todos los días, incluidos los de descanso'},
+  ]},
+  {id:'almuerzo',hora:'1:00 – 2:00 PM',nom:'ALMUERZO',ic:'🍽️',col:'#F7971E',creat:false,
+   inst:'Pesa proteína cruda primero → cocinar → pesa arroz crudo → cocinar. Verdura a ojo.',
+   tot:{p:53,c:72,g:12,k:608},
+   items:[
+    {n:'Proteína del día',med:'175g CRUDO → quedan ~125g cocido',p:42,c:0,g:5,k:210,tip:'Pollo, filete o atún (lata entera)'},
+    {n:'Arroz blanco',med:'80g CRUDO → quedan ~240g cocido',p:5,c:62,g:0,k:272,tip:'80g crudo parece poco pero es un plato lleno'},
+    {n:'Verdura o menestra',med:'100g aprox. — a ojo',p:4,c:8,g:0,k:48,tip:'Vainitas, zanahoria, brócoli'},
+    {n:'Aceite de oliva',med:'8g = 1 cucharada sopera al ras',p:0,c:0,g:7,k:63,tip:'Solo una cuchara'},
+  ]},
+  {id:'cena',hora:'7:00 – 8:30 PM',nom:'CENA',ic:'🌙',col:'#4ECDC4',creat:true,
+   inst:'Si entrenaste come dentro de la hora siguiente. Creatina con esta cena.',
+   tot:{p:44,c:47,g:10,k:454},
+   items:[
+    {n:'Proteína del día',med:'145g CRUDO → quedan ~100g cocido',p:35,c:0,g:4,k:175,tip:'Porción más pequeña que almuerzo'},
+    {n:'Fideos o arroz',med:'55g CRUDOS fideos → ~121g cocido',p:4,c:40,g:1,k:185,tip:'O arroz: 60g crudo → ~180g cocido'},
+    {n:'Verdura o ensalada',med:'80g aprox.',p:2,c:6,g:0,k:28,tip:''},
+    {n:'Huevo duro (opcional)',med:'1 unidad = ~7g proteína',p:7,c:0,g:5,k:78,tip:'Si ese día comiste atún suma bien'},
+  ]},
+];
+
+// Proteínas: crudo, cocido, proteina, kcal
+const PROT_DATA = [
+  {n:'Pechuga de pollo (almuerzo)',ic:'🍗',col:'#FF6B6B',crudo:175,cocido:125,crudo2:null,cocido2:null,prot:42,kcal:210,nota:'Pierde ~30% al cocinar. Pesa CRUDO antes de cocinar.'},
+  {n:'Pechuga de pollo (cena)',ic:'🍗',col:'#FF6B6B',crudo:145,cocido:100,crudo2:null,cocido2:null,prot:35,kcal:175,nota:'Porción de cena más chica.'},
+  {n:'Atún en lata al agua',ic:'🐟',col:'#4ECDC4',crudo:null,cocido:155,crudo2:null,cocido2:null,prot:38,kcal:165,nota:'1 lata 170g escurrida = ~155g. No necesitas balanza.'},
+  {n:'Filete de res (almuerzo)',ic:'🥩',col:'#FF6B6B',crudo:180,cocido:130,crudo2:null,cocido2:null,prot:40,kcal:245,nota:'Pierde ~28% al cocinar. Pesa CRUDO.'},
+  {n:'Filete de res (cena)',ic:'🥩',col:'#FF6B6B',crudo:145,cocido:105,crudo2:null,cocido2:null,prot:32,kcal:200,nota:'Porción de cena.'},
+  {n:'Huevo entero',ic:'🥚',col:'#FFE66D',crudo:null,cocido:50,crudo2:null,cocido2:null,prot:7,kcal:78,nota:'1 huevo = ~7g proteína. Sin necesidad de pesar.'},
+];
+
+const CARB_DATA = [
+  {n:'Arroz blanco',ic:'🍚',col:'#FFE66D',
+   porcs:[
+    {lbl:'Almuerzo',crudo:80,cocido:240,carb:62,kcal:272},
+    {lbl:'Cena',crudo:60,cocido:180,carb:47,kcal:204},
+    {lbl:'Porción chica',crudo:50,cocido:150,carb:39,kcal:170},
+   ],
+   ratio:'80g crudo → 240g cocido (×3)',tip:'SIEMPRE pesa crudo. 80g crudo parece poquito pero es un plato lleno.'},
+  {n:'Fideos / tallarines',ic:'🍝',col:'#F7971E',
+   porcs:[
+    {lbl:'Cena',crudo:55,cocido:121,carb:40,kcal:185},
+    {lbl:'Almuerzo',crudo:70,cocido:154,carb:50,kcal:238},
+    {lbl:'Porción chica',crudo:45,cocido:99,carb:32,kcal:152},
+   ],
+   ratio:'70g crudo → 154g cocido (×2.2)',tip:'Absorben menos agua que el arroz. Pesa crudo.'},
+  {n:'Papa amarilla',ic:'🥔',col:'#A8EDEA',
+   porcs:[
+    {lbl:'Normal',crudo:200,cocido:170,carb:30,kcal:154},
+    {lbl:'Chica',crudo:150,cocido:127,carb:22,kcal:116},
+    {lbl:'Grande',crudo:250,cocido:212,carb:37,kcal:192},
+   ],
+   ratio:'200g crudo → 170g cocido (casi igual)',tip:'La papa CASI NO CAMBIA de peso. Puedes pesar cruda o cocida, no importa.'},
+  {n:'Camote (batata dulce)',ic:'🍠',col:'#FF6B6B',
+   porcs:[
+    {lbl:'Normal',crudo:180,cocido:152,carb:33,kcal:155},
+    {lbl:'Chica',crudo:130,cocido:110,carb:24,kcal:112},
+    {lbl:'Grande',crudo:220,cocido:187,carb:40,kcal:190},
+   ],
+   ratio:'180g crudo → 152g cocido (casi igual)',tip:'Camote casi no cambia. Más fibra que el arroz. Puedes pesar antes o después.'},
+  {n:'Avena en hojuelas',ic:'🌾',col:'#C77DFF',
+   porcs:[
+    {lbl:'Para el shake',crudo:60,cocido:null,carb:40,kcal:212},
+    {lbl:'Porción chica',crudo:40,cocido:null,carb:27,kcal:141},
+   ],
+   ratio:'60g crudo = directo al shake sin cocinar',tip:'No la cocinas para el shake. Pesa siempre en seco antes de echar.'},
+];
+
+const RULES = [
+  {ic:'⚖️',t:'Proteínas → pesa SIEMPRE crudo',d:'Pollo y res pierden 25–30% de peso al cocinar. Si pesas cocido, estás comiendo menos de lo que crees.',c:'#FF6B6B'},
+  {ic:'🍚',t:'Arroz → pesa SIEMPRE crudo',d:'80g crudo → 240g cocido. Si pesas 80g de arroz ya cocido te comes solo ~27g crudo = muy poco.',c:'#FFE66D'},
+  {ic:'🍝',t:'Fideos → pesa SIEMPRE crudo',d:'70g crudo → 154g cocido. Misma lógica que el arroz pero absorben menos agua.',c:'#F7971E'},
+  {ic:'🥔',t:'Papa y camote → crudo o cocido, igual',d:'Casi no cambian al cocinar. Puedes pesar antes o después sin ningún problema.',c:'#A8EDEA'},
+  {ic:'🌾',t:'Avena → pesa siempre en seco',d:'Para el shake va cruda. Los 60g los pesas antes de mezclar.',c:'#C77DFF'},
+  {ic:'🐟',t:'Atún en lata → sin balanza',d:'1 lata Fanny 170g escurrida = ~155g. No pierdas tiempo pesando.',c:'#4ECDC4'},
+];
+
+const LOG_OPTS = {
+  shake:{lbl:'SHAKE DE MAÑANA',ic:'🥤',col:'#C77DFF',fields:[
+    {id:'isoxp',lbl:'IsoXP (1 scoop = 35g)',type:'chk',p:25,c:3,g:1,k:118},
+    {id:'avena',lbl:'Avena (60g cruda)',type:'chk',p:7,c:40,g:3,k:212},
+    {id:'creat_m',lbl:'Creatina (5g)',type:'chk',p:0,c:0,g:0,k:0},
+    {id:'plat',lbl:'+ Plátano de la isla',type:'chk',p:1,c:23,g:0,k:89},
+  ]},
+  almuerzo:{lbl:'ALMUERZO',ic:'🍽️',col:'#F7971E',fields:[
+    {id:'prot_a',lbl:'Proteína',type:'sel',opts:[
+      {v:'',l:'— elige —',p:0,c:0,g:0,k:0},
+      {v:'pollo_a',l:'🍗 Pollo (175g crudo / 125g cocido)',p:42,c:0,g:5,k:210},
+      {v:'atun_a',l:'🐟 Atún (1 lata entera)',p:38,c:0,g:2,k:165},
+      {v:'filete_a',l:'🥩 Filete res (180g crudo / 130g cocido)',p:40,c:0,g:10,k:245},
+    ]},
+    {id:'carb_a',lbl:'Carbo',type:'sel',opts:[
+      {v:'',l:'— elige —',p:0,c:0,g:0,k:0},
+      {v:'arroz80',l:'🍚 Arroz 80g crudo (= 240g cocido)',p:5,c:62,g:0,k:272},
+      {v:'fideos70',l:'🍝 Fideos 70g crudo (= 154g cocido)',p:5,c:50,g:1,k:238},
+      {v:'papa200',l:'🥔 Papa amarilla 200g',p:4,c:30,g:0,k:154},
+      {v:'camote180',l:'🍠 Camote 180g',p:3,c:33,g:0,k:155},
+      {v:'nocarb_a',l:'Sin carbo este almuerzo',p:0,c:0,g:0,k:0},
+    ]},
+    {id:'verd_a',lbl:'Verdura / menestra (100g)',type:'chk',p:4,c:8,g:0,k:48},
+    {id:'ace_a',lbl:'Aceite de oliva (8g)',type:'chk',p:0,c:0,g:7,k:63},
+  ]},
+  cena:{lbl:'CENA',ic:'🌙',col:'#4ECDC4',fields:[
+    {id:'prot_c',lbl:'Proteína',type:'sel',opts:[
+      {v:'',l:'— elige —',p:0,c:0,g:0,k:0},
+      {v:'pollo_c',l:'🍗 Pollo (145g crudo / 100g cocido)',p:35,c:0,g:4,k:175},
+      {v:'atun_c',l:'🐟 Atún (1 lata entera)',p:38,c:0,g:2,k:165},
+      {v:'filete_c',l:'🥩 Filete res (145g crudo / 105g cocido)',p:32,c:0,g:8,k:200},
+    ]},
+    {id:'carb_c',lbl:'Carbo',type:'sel',opts:[
+      {v:'',l:'— elige —',p:0,c:0,g:0,k:0},
+      {v:'fideos55',l:'🍝 Fideos 55g crudo (= 121g cocido)',p:4,c:40,g:1,k:185},
+      {v:'arroz60',l:'🍚 Arroz 60g crudo (= 180g cocido)',p:4,c:47,g:0,k:204},
+      {v:'papa150',l:'🥔 Papa amarilla 150g',p:3,c:22,g:0,k:116},
+      {v:'camote130',l:'🍠 Camote 130g',p:2,c:24,g:0,k:112},
+      {v:'nocarb_c',l:'Sin carbo esta cena',p:0,c:0,g:0,k:0},
+    ]},
+    {id:'verd_c',lbl:'Verdura / ensalada (80g)',type:'chk',p:2,c:6,g:0,k:28},
+    {id:'huevo_c',lbl:'+ Huevo duro extra',type:'chk',p:7,c:0,g:5,k:78},
+    {id:'creat_c',lbl:'Creatina (5g)',type:'chk',p:0,c:0,g:0,k:0},
+  ]},
+  extras:{lbl:'EXTRAS DEL DÍA',ic:'➕',col:'#888',fields:[
+    {id:'agua',lbl:'💧 Tomé suficiente agua',type:'chk',p:0,c:0,g:0,k:0},
+    {id:'topir',lbl:'💊 Topiramato (1 pastilla)',type:'chk',p:0,c:0,g:0,k:0},
+    {id:'elven',lbl:'💊 Elvenir (½ pastilla)',type:'chk',p:0,c:0,g:0,k:0},
+  ]},
+};
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let S = {plan:3,openDay:0,weights:{},attend:{},wkOff:0,foodLog:{},logOff:0};
+
+function save(){localStorage.setItem('blenda6',JSON.stringify({weights:S.weights,attend:S.attend,plan:S.plan,foodLog:S.foodLog}))}
+function load(){try{const d=JSON.parse(localStorage.getItem('blenda6')||'{}');if(d.weights)S.weights=d.weights;if(d.attend)S.attend=d.attend;if(d.plan)S.plan=d.plan;if(d.foodLog)S.foodLog=d.foodLog}catch(e){}}
+
+function isoD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayKey(){return isoD(new Date())}
+function fmtS(d){return d.toLocaleDateString('es-PE',{day:'numeric',month:'short'})}
+function tog(bid,cid){const b=document.getElementById(bid);const open=b.classList.toggle('hidden');const c=document.getElementById(cid);if(c)c.classList.toggle('op',!open)}
+
+// ═══════════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════════
+function showPg(pg,btn){
+  ['rutina','nut'].forEach(p=>document.getElementById('pg-'+p).classList.toggle('hidden',p!==pg));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ═══════════════════════════════════════════════════════
+// ROUTINE
+// ═══════════════════════════════════════════════════════
+function setPlan(n){
+  S.plan=n; S.openDay=0; save();
+  ['3','4'].forEach(x=>{
+    const b=document.getElementById('btn-p'+x);
+    b.style.cssText=x==n?'padding:10px 20px;border-radius:10px;border:none;background:var(--red);color:#000;font-family:var(--dsp);font-size:19px;letter-spacing:.1em'
+    :'padding:10px 20px;border-radius:10px;border:1px solid #1a1a1a;background:#0d0d0d;color:#333;font-family:var(--dsp);font-size:19px;letter-spacing:.1em';
+  });
+  document.getElementById('upper-badge').textContent=n===3?'💪 1× Upper':'💪 2× Upper';
+  buildDays(); buildCal();
+}
+
+function buildDays(){
+  const days=PLANS[S.plan];
+  const el=document.getElementById('day-cards'); el.innerHTML='';
+  days.forEach((day,i)=>{
+    const open=S.openDay===i;
+    const c=day.col;
+    const div=document.createElement('div');
+    div.className='card'; div.style.cssText=`border-color:${open?c+'40':'var(--b)'};margin-bottom:9px;transition:border-color .3s`;
+    let body='';
+    if(open){
+      const rows=day.ej.map((ej,j)=>{
+        const k=`${S.plan}-${i}-${j}`;
+        const w=S.weights[k]||'';
+        return `<tr>
+          <td style="padding:10px 10px">
+            <div style="display:flex;align-items:center;gap:7px">
+              <div style="width:28px;height:28px;border-radius:6px;background:${c}15;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${ej.ic}</div>
+              <span style="color:#ddd;font-size:12px">${ej.m}</span>
+            </div>
+          </td>
+          <td style="padding:10px 6px"><span style="font-size:9px;color:${c};background:${c}12;padding:2px 5px;border-radius:4px;font-family:var(--mono);white-space:nowrap">${ej.f}</span></td>
+          <td style="text-align:center;padding:10px 6px"><span style="font-family:var(--dsp);font-size:16px;color:${c}">${ej.s}</span></td>
+          <td style="text-align:center;padding:10px 6px"><span style="font-family:var(--mono);font-size:10px;color:#777;white-space:nowrap">${ej.r}</span></td>
+          <td style="text-align:center;padding:10px 8px">
+            <input class="w-inp" type="text" placeholder="kg" value="${w}" style="color:${c}"
+              onfocus="this.style.borderColor='${c}'" onblur="this.style.borderColor='#222'"
+              oninput="S.weights['${k}']=this.value;save()">
+          </td>
+        </tr>`;
+      }).join('');
+      body=`<div class="card-body">
+        <div style="padding:9px 13px;background:${c}06;border-bottom:1px solid #111">
+          <span style="font-size:12px;color:#3a3a3a;font-style:italic">💡 ${day.nota}</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="etable">
+            <thead><tr style="border-bottom-color:${c}33">
+              <th style="border-bottom-color:${c}33">EJERCICIO</th>
+              <th style="border-bottom-color:${c}33;color:#1e1e1e">FUNCIÓN</th>
+              <th style="text-align:center;border-bottom-color:${c}33">SER</th>
+              <th style="text-align:center;border-bottom-color:${c}33">REPS</th>
+              <th style="text-align:center;border-bottom-color:${c}33">PESO</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div style="padding:8px 13px;border-top:1px solid #111">
+          <span style="font-size:10px;color:#1e1e1e;font-family:var(--mono)">⏱ 60–90 seg de descanso entre series</span>
+        </div>
+      </div>`;
+    }
+    div.innerHTML=`
+      <div class="card-hdr" onclick="toggleDay(${i})" style="background:${open?c+'07':'transparent'}">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="cico" style="background:${c}16;border:1px solid ${c}28;flex-direction:column;font-size:9px;font-family:var(--mono);font-weight:700;color:${c};letter-spacing:.04em;line-height:1.4">
+            ${day.id.split('').map(ch=>`<span>${ch}</span>`).join('')}
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="dsp" style="font-size:21px;letter-spacing:.06em;line-height:1">${day.nom}</span>
+              ${day.badge?`<span style="font-size:9px;color:${c};background:${c}15;padding:2px 5px;border-radius:4px;font-family:var(--mono)">${day.badge}</span>`:''}
+            </div>
+            <div class="mono" style="font-size:9px;color:var(--dim);margin-top:2px">${day.sub}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="text-align:right">
+            <div class="mono" style="font-size:11px;color:${c}">${day.ser}</div>
+            <div class="mono" style="font-size:9px;color:var(--dim)">${day.dur}</div>
+          </div>
+          <div class="chev ${open?'op':''}" style="color:${c}">▼</div>
+        </div>
+      </div>${body}`;
+    el.appendChild(div);
+  });
+}
+
+function toggleDay(i){S.openDay=S.openDay===i?-1:i;buildDays()}
+
+// ═══════════════════════════════════════════════════════
+// WARMUP
+// ═══════════════════════════════════════════════════════
+function buildWarmup(){
+  ['u','l'].forEach(type=>{
+    const el=document.getElementById('wu-'+(type==='u'?'upper':'legs'));
+    el.innerHTML=WARMUP[type].map(w=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid #0f0f0f">
+        <div style="width:30px;height:30px;border-radius:6px;background:#39FF1410;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${w.i}</div>
+        <div style="flex:1;font-size:12px;color:#ccc">${w.n}</div>
+        <div class="mono" style="font-size:10px;color:var(--grn);background:#39FF1412;padding:3px 7px;border-radius:4px;white-space:nowrap">${w.d}</div>
+      </div>`).join('');
+  });
+}
+function wuTab(t){
+  ['u','l'].forEach(x=>{
+    const id=x==='u'?'upper':'legs';
+    document.getElementById('wu-'+id).classList.toggle('hidden',x!==t);
+    const btn=document.getElementById('wu-btn-'+x);
+    btn.style.cssText=x===t?'flex:1;padding:8px;border:none;background:#39FF1410;border-bottom:2px solid var(--grn);color:var(--grn);font-size:12px;font-weight:700'
+    :'flex:1;padding:8px;border:none;background:transparent;border-bottom:2px solid transparent;color:#333;font-size:12px;font-weight:700';
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════════════════
+const WKDAY=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+const WOPTS={
+  3:[{v:'A',l:'UP',c:'#FF6B6B'},{v:'B',l:'LEG·A',c:'#FFE66D'},{v:'C',l:'LEG·B',c:'#4ECDC4'},{v:'rest',l:'🛌',c:'#333'}],
+  4:[{v:'1',l:'UP·A',c:'#FF6B6B'},{v:'2',l:'LO·A',c:'#FFE66D'},{v:'3',l:'UP·B',c:'#4ECDC4'},{v:'4',l:'LO·B',c:'#C77DFF'},{v:'rest',l:'🛌',c:'#333'}],
+};
+function wkStart(off=0){const n=new Date();const d=n.getDay();const diff=d===0?-6:1-d;const m=new Date(n);m.setDate(n.getDate()+diff+off*7);m.setHours(0,0,0,0);return m}
+function wkNav(dir){S.wkOff=dir===0?0:S.wkOff+dir;buildCal()}
+function markDay(dk,v){if(!v)delete S.attend[dk];else S.attend[dk]=v;save();buildCal()}
+function buildCal(){
+  const ws=wkStart(S.wkOff);const today=todayKey();
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);return d});
+  const we=new Date(ws);we.setDate(ws.getDate()+6);
+  document.getElementById('wk-label').textContent=fmtS(days[0])+' – '+fmtS(we);
+  const cnt=days.filter(d=>S.attend[isoD(d)]&&S.attend[isoD(d)]!=='rest').length;
+  document.getElementById('wk-count').textContent=cnt;
+  const bh=document.getElementById('btn-hoy');
+  bh.style.cssText=S.wkOff===0?'background:#FF6B6B20;border:1px solid #FF6B6B40;border-radius:7px;color:var(--red);padding:5px 12px;font-size:11px;font-family:var(--mono)'
+  :'background:#111;border:1px solid var(--b2);border-radius:7px;color:#444;padding:5px 12px;font-size:11px;font-family:var(--mono)';
+  const opts=WOPTS[S.plan];
+  const grid=document.getElementById('wk-grid');grid.innerHTML='';
+  days.forEach((d,i)=>{
+    const dk=isoD(d);const mk=S.attend[dk];const isT=dk===today;const isFut=dk>today;
+    const wl=mk?opts.find(o=>o.v===mk):null;
+    const cell=document.createElement('div');cell.className='wday';
+    cell.innerHTML=`
+      <div class="wday-lbl" style="color:${isT?'var(--red)':'#2a2a2a'}${isT?';font-weight:700':''}">${WKDAY[i]}</div>
+      <div class="wday-num" style="color:${isT?'var(--red)':'#333'}">${d.getDate()}</div>
+      <select class="wday-sel" ${isFut?'disabled':''} onchange="markDay('${dk}',this.value)"
+        style="border:1px solid ${wl?wl.c+'50':isT?'#FF6B6B25':'#161616'};background:${wl?wl.c+'18':isT?'#1a0a0a':'#0d0d0d'};color:${wl?wl.c:isFut?'#1a1a1a':'#2a2a2a'}">
+        <option value="">—</option>
+        ${opts.map(o=>`<option value="${o.v}"${mk===o.v?' selected':''} style="background:#111;color:${o.c}">${o.l}</option>`).join('')}
+      </select>
+      ${wl&&wl.v!=='rest'?`<div style="text-align:center;font-size:8px;color:${wl.c};font-family:var(--mono)">${wl.l}</div>`:''}
+      ${mk==='rest'?`<div style="text-align:center;font-size:10px">🛌</div>`:''}`;
+    grid.appendChild(cell);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// NUTRITION TABS
+// ═══════════════════════════════════════════════════════
+function nutTab(t,btn){
+  ['log','plan','pesos','reglas'].forEach(x=>document.getElementById('nt-'+x).classList.toggle('hidden',x!==t));
+  document.querySelectorAll('#nut-tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(t==='pesos')buildPesos();
+  if(t==='reglas')buildReglas();
+  if(t==='plan')buildPlan();
+  if(t==='log')buildLog();
+}
+
+// ═══════════════════════════════════════════════════════
+// PLAN TAB
+// ═══════════════════════════════════════════════════════
+function buildPlan(){
+  // Rotation
+  const rot=document.getElementById('prot-rot');
+  if(rot&&!rot.children.length){
+    const prots=['🍗 Pollo','🐟 Atún','🥩 Filete','🍗 Pollo','🐟 Atún','🥩 Filete','🍗 Pollo'];
+    rot.innerHTML=prots.map((p,i)=>{
+      const [ic,lbl]=p.split(' ');
+      return `<div style="text-align:center;background:#0d0d0d;border:1px solid var(--b);border-radius:9px;padding:8px 3px">
+        <div style="font-size:8px;color:#2a2a2a;font-family:var(--mono);margin-bottom:3px">${WKDAY[i]}</div>
+        <div style="font-size:19px">${ic}</div>
+        <div style="font-size:9px;color:#444;font-family:var(--mono)">${lbl}</div>
+      </div>`;
+    }).join('');
+  }
+  const cont=document.getElementById('plan-cards');
+  if(cont&&cont.children.length)return;
+  MEALS.forEach((meal,mi)=>{
+    const c=meal.col;
+    const div=document.createElement('div');div.className='card';div.style.marginBottom='10px';
+    div.innerHTML=`
+      <div class="card-hdr" onclick="tog('pc-b-${mi}','pc-c-${mi}')">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="cico" style="background:${c}18;border:1px solid ${c}28;font-size:20px">${meal.ic}</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="dsp" style="font-size:19px;letter-spacing:.06em;line-height:1">${meal.nom}</span>
+              ${meal.creat?`<span class="mono" style="font-size:8px;color:#A8EDEA;background:#A8EDEA12;padding:2px 5px;border-radius:4px">+CREATINA</span>`:''}
+            </div>
+            <div class="mono" style="font-size:10px;color:var(--dim);margin-top:2px">${meal.hora}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="text-align:right"><div class="mono" style="font-size:12px;color:${c};font-weight:700">${meal.tot.p}g prot</div></div>
+          <div class="chev" id="pc-c-${mi}">▼</div>
+        </div>
+      </div>
+      <div id="pc-b-${mi}" class="card-body hidden">
+        <div style="padding:9px 13px;background:${c}06;border-bottom:1px solid #111">
+          <div class="mono" style="font-size:9px;color:#333;letter-spacing:.1em;margin-bottom:4px">📋 CÓMO ARMAR ESTA COMIDA</div>
+          <div style="font-size:12px;color:#444;line-height:1.6">${meal.inst}</div>
+        </div>
+        ${meal.items.map(it=>`
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid #111">
+            <div style="flex:1">
+              <div style="font-size:13px;color:#ccc">${it.n}</div>
+              <div class="mono" style="font-size:10px;color:${c};background:${c}12;display:inline-block;padding:2px 7px;border-radius:4px;margin-top:3px">${it.med}</div>
+              ${it.tip?`<div class="mono" style="font-size:10px;color:#2a2a2a;margin-top:4px">→ ${it.tip}</div>`:''}
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0">
+              ${it.p>0?`<div class="sbox"><div style="font-family:var(--dsp);font-size:17px;color:var(--red);line-height:1">${it.p}g</div><div class="slbl">P</div></div>`:''}
+              ${it.c>0?`<div class="sbox"><div style="font-family:var(--dsp);font-size:17px;color:var(--yel);line-height:1">${it.c}g</div><div class="slbl">C</div></div>`:''}
+              <div class="sbox"><div style="font-family:var(--dsp);font-size:17px;color:#444;line-height:1">${it.k}</div><div class="slbl">kcal</div></div>
+            </div>
+          </div>`).join('')}
+        <div style="display:flex;border-top:1px solid #111">
+          ${[{l:'PROTEÍNA',v:meal.tot.p+'g',c2:c},{l:'CARBOS',v:meal.tot.c+'g',c2:'var(--yel)'},{l:'GRASAS',v:meal.tot.g+'g',c2:'#888'},{l:'KCAL',v:meal.tot.k,c2:'#444'}].map((t,ti,arr)=>`
+            <div style="flex:1;text-align:center;padding:9px 3px;background:#0a0a0a;border-right:${ti<arr.length-1?'1px solid #111':'none'}">
+              <div class="dsp" style="font-size:16px;color:${t.c2};line-height:1">${t.v}</div>
+              <div class="mono" style="font-size:7px;color:var(--dim);margin-top:2px">${t.l}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// PESOS TAB
+// ═══════════════════════════════════════════════════════
+function buildPesos(){
+  const pp=document.getElementById('prot-pesos');
+  if(pp&&pp.children.length)return;
+  // Proteínas
+  pp.innerHTML=PROT_DATA.map(p=>`
+    <div class="card" style="margin-bottom:8px">
+      <div style="padding:12px 13px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:22px">${p.ic}</span>
+            <div>
+              <div style="font-size:13px;color:#d0d0d0;font-weight:600">${p.n}</div>
+              <div class="mono" style="font-size:10px;color:${p.col};margin-top:2px">${p.crudo?p.crudo+'g crudo → '+p.cocido+'g cocido':'1 unidad = '+p.cocido+'g'}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div class="sbox"><div style="font-family:var(--dsp);font-size:19px;color:var(--red);line-height:1">${p.prot}g</div><div class="slbl">PROT</div></div>
+            <div class="sbox"><div style="font-family:var(--dsp);font-size:19px;color:#444;line-height:1">${p.kcal}</div><div class="slbl">KCAL</div></div>
+          </div>
+        </div>
+        ${p.crudo?`
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;background:#111;border-radius:8px;flex-wrap:wrap">
+          <div style="text-align:center;flex:1;min-width:70px">
+            <div style="font-size:10px;color:#FF6B6B;font-family:var(--mono);font-weight:700;margin-bottom:2px">CRUDO</div>
+            <div class="dsp" style="font-size:24px;color:#FF6B6B">${p.crudo}g</div>
+          </div>
+          <div style="font-size:20px;color:#333">→</div>
+          <div style="text-align:center;flex:1;min-width:70px">
+            <div style="font-size:10px;color:#888;font-family:var(--mono);font-weight:700;margin-bottom:2px">COCIDO</div>
+            <div class="dsp" style="font-size:24px;color:#888">${p.cocido}g</div>
+          </div>
+          <div style="font-size:20px;color:#333">→</div>
+          <div style="text-align:center;flex:1;min-width:70px">
+            <div style="font-size:10px;color:var(--red);font-family:var(--mono);font-weight:700;margin-bottom:2px">PROTEÍNA</div>
+            <div class="dsp" style="font-size:24px;color:var(--red)">${p.prot}g</div>
+          </div>
+        </div>`:''}
+        <div class="mono" style="font-size:10px;color:#252525;margin-top:8px">⚑ ${p.nota}</div>
+      </div>
+    </div>`).join('');
+
+  // Carbos
+  const cp=document.getElementById('carb-pesos');
+  if(cp&&cp.children.length)return;
+  cp.innerHTML=CARB_DATA.map((carb,ci)=>`
+    <div class="card" style="margin-bottom:8px">
+      <div class="card-hdr" onclick="tog('cp-b-${ci}','cp-c-${ci}')">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="cico" style="background:${carb.col}18;border:1px solid ${carb.col}28;font-size:20px">${carb.ic}</div>
+          <div>
+            <div class="dsp" style="font-size:18px;letter-spacing:.04em;line-height:1">${carb.n}</div>
+            <div class="mono" style="font-size:10px;color:#333;margin-top:1px">${carb.ratio}</div>
+          </div>
+        </div>
+        <div class="chev" id="cp-c-${ci}">▼</div>
+      </div>
+      <div id="cp-b-${ci}" class="card-body hidden">
+        <div style="padding:11px 13px;border-bottom:1px solid #111">
+          <div class="mono" style="font-size:9px;color:#333;letter-spacing:.1em;margin-bottom:8px">PORCIONES — crudo vs cocido</div>
+          ${carb.porcs.map(po=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;margin-bottom:5px;background:#111;border-radius:8px;flex-wrap:wrap;gap:6px">
+              <div>
+                <div style="font-size:12px;color:#bbb;font-weight:600">${po.lbl}</div>
+                <div class="mono" style="font-size:10px;color:${carb.col}">
+                  ${po.crudo}g crudo ${po.cocido?'→ '+po.cocido+'g cocido':'(sin cocinar)'}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <div class="sbox"><div style="font-family:var(--dsp);font-size:18px;color:var(--yel);line-height:1">${po.carb}g</div><div class="slbl">CARB</div></div>
+                <div class="sbox"><div style="font-family:var(--dsp);font-size:18px;color:#444;line-height:1">${po.kcal}</div><div class="slbl">KCAL</div></div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div style="padding:9px 13px">
+          <div style="padding:8px 10px;background:${carb.col}10;border-radius:7px;border:1px solid ${carb.col}20">
+            <span style="font-size:12px;color:var(--mut);font-style:italic">💡 ${carb.tip}</span>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Cheat sheet
+  const cc=document.getElementById('cheat-card');
+  if(!cc)return;
+  const cheat=[
+    {a:'Arroz 80g CRUDO',b:'→ 240g cocido',r:'62g carbos',c:'var(--yel)'},
+    {a:'Arroz 60g CRUDO',b:'→ 180g cocido',r:'47g carbos',c:'var(--yel)'},
+    {a:'Fideos 55g CRUDOS',b:'→ 121g cocidos',r:'40g carbos',c:'var(--ora)'},
+    {a:'Pollo 175g CRUDO',b:'→ 125g cocido',r:'42g proteína',c:'var(--red)'},
+    {a:'Pollo 145g CRUDO',b:'→ 100g cocido',r:'35g proteína',c:'var(--red)'},
+    {a:'Filete 180g CRUDO',b:'→ 130g cocido',r:'40g proteína',c:'var(--red)'},
+    {a:'Papa 200g',b:'cruda o cocida ≈ igual',r:'30g carbos',c:'var(--blu)'},
+    {a:'Avena 60g SECA',b:'directo al shake',r:'40g carbos',c:'var(--pur)'},
+    {a:'Atún 1 lata 170g',b:'escurrida = ~155g',r:'38g proteína',c:'var(--teal)'},
+    {a:'IsoXP 1 scoop 35g',b:'en el shake',r:'25g proteína',c:'var(--blu)'},
+    {a:'Creatina 1 cdita rasa',b:'= 5g exactos',r:'todos los días',c:'#888'},
+  ];
+  cc.innerHTML=`
+    <div class="conv conv-hdr"><span>ALIMENTO</span><span>MEDIDA</span><span style="grid-column:3/5">RESULTADO</span></div>
+    ${cheat.map(r=>`<div class="conv"><span class="mono" style="font-size:10px;color:#ccc">${r.a}</span><span class="mono" style="font-size:9px;color:#444">${r.b}</span><span class="mono" style="font-size:11px;color:${r.c};font-weight:700;grid-column:3/5">${r.r}</span></div>`).join('')}`;
+}
+
+// ═══════════════════════════════════════════════════════
+// REGLAS TAB
+// ═══════════════════════════════════════════════════════
+function buildReglas(){
+  const el=document.getElementById('nt-reglas');
+  if(el.children.length)return;
+  el.innerHTML=RULES.map(r=>`
+    <div class="card" style="margin-bottom:8px">
+      <div style="padding:13px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+          <span style="font-size:20px">${r.ic}</span>
+          <div class="mono" style="font-size:12px;color:${r.c};font-weight:700;letter-spacing:.06em">${r.t}</div>
+        </div>
+        <div style="font-size:12px;color:var(--mut);line-height:1.7">${r.d}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// LOG TAB
+// ═══════════════════════════════════════════════════════
+function logD(){const d=new Date();d.setDate(d.getDate()+S.logOff);d.setHours(0,0,0,0);return d}
+function logNav(dir){const n=S.logOff+dir;if(n>0)return;S.logOff=n;buildLog()}
+function getLogData(){return S.foodLog[isoD(logD())]||{}}
+function setLogField(fid,val){const dk=isoD(logD());if(!S.foodLog[dk])S.foodLog[dk]={};if(!val&&val!==true)delete S.foodLog[dk][fid];else S.foodLog[dk][fid]=val;save();updateLogSummary()}
+
+function getDayMacros(data){
+  let p=0,c=0,g=0,k=0;
+  Object.values(LOG_OPTS).forEach(sec=>{
+    sec.fields.forEach(f=>{
+      const v=data[f.id];
+      if(!v)return;
+      if(f.type==='chk'&&v===true){p+=f.p;c+=f.c;g+=f.g;k+=f.k}
+      else if(f.type==='sel'){const o=f.opts.find(x=>x.v===v);if(o){p+=o.p;c+=o.c;g+=o.g;k+=o.k}}
+    });
+  });
+  return{p,c,g,k};
+}
+
+function updateLogSummary(){
+  const m=getDayMacros(getLogData());
+  document.getElementById('log-macros').innerHTML=[
+    {l:'KCAL',v:m.k,c:'#fff',meta:1950},{l:'PROTEÍNA',v:m.p+'g',c:'var(--red)',meta:'125g'},
+    {l:'CARBOS',v:m.c+'g',c:'var(--yel)',meta:'210g'},{l:'GRASAS',v:m.g+'g',c:'var(--blu)',meta:'60g'},
+  ].map(s=>`<div class="sbox" style="border:1px solid ${s.c}18">
+    <div class="sval" style="color:${s.c};font-size:17px">${s.v}</div>
+    <div class="mono" style="font-size:7px;color:#333;margin-top:1px">/ ${s.meta}</div>
+    <div class="slbl">${s.l}</div>
+  </div>`).join('');
+  document.getElementById('log-bars').innerHTML=[
+    {l:'PROTEÍNA',v:m.p,max:125,c:'var(--red)'},{l:'CARBOS',v:m.c,max:210,c:'var(--yel)'},{l:'KCAL',v:m.k,max:1950,c:'var(--grn)'},
+  ].map(b=>{const pct=Math.min(Math.round(b.v/b.max*100),100);return`
+    <div class="mbar">
+      <div class="mbar-row">
+        <span class="mono" style="font-size:9px;color:var(--mut)">${b.l}</span>
+        <span class="mono" style="font-size:9px;color:${b.c};font-weight:700">${b.v} / ${b.max}${pct>=100?' ✓':''}</span>
+      </div>
+      <div class="mbar-track"><div class="mbar-fill" style="width:${pct}%;background:${b.c}"></div></div>
+    </div>`}).join('');
+}
+
+function buildLog(){
+  const d=logD(); const dk=isoD(d); const today=todayKey();
+  const dn=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()];
+  const isT=dk===today; const isY=dk===isoD(new Date(Date.now()-86400000));
+  document.getElementById('log-dlabel').textContent=isT?'HOY':isY?'AYER':dn.toUpperCase()+' '+d.getDate();
+  document.getElementById('log-dsub').textContent=d.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});
+  const nb=document.getElementById('log-next');
+  nb.style.opacity=S.logOff>=0?'0.2':'1'; nb.style.pointerEvents=S.logOff>=0?'none':'auto';
+
+  const cont=document.getElementById('log-cards'); cont.innerHTML='';
+  const dayData=getLogData();
+
+  Object.entries(LOG_OPTS).forEach(([sk,sec])=>{
+    const c=sec.col;
+    const filled=sec.fields.filter(f=>{const v=dayData[f.id];return v===true||(typeof v==='string'&&v)}).length;
+    const div=document.createElement('div');div.className='card';div.style.marginBottom='9px';
+
+    const fields=sec.fields.map(f=>{
+      const val=dayData[f.id];
+      if(f.type==='chk'){
+        const on=val===true;
+        return `<div class="log-item" onclick="toggleChk('${f.id}','${sk}')">
+          <div class="log-check" style="border:1.5px solid ${on?c:'#2a2a2a'};background:${on?c+'28':'transparent'}" id="lc-${f.id}">
+            ${on?`<span style="color:${c};font-size:12px">✓</span>`:''}
+          </div>
+          <div style="flex:1">
+            <div style="font-size:13px;color:${on?'#ccc':'#555'};transition:color .2s" id="ll-${f.id}">${f.lbl}</div>
+            ${f.p>0||f.c>0?`<div class="mono" style="font-size:9px;color:${on?c:'#222'};margin-top:2px" id="lm-${f.id}">${f.p>0?f.p+'g prot ':''} ${f.c>0?f.c+'g carb ':''} ${f.k>0?f.k+'kcal':''}</div>`:''}
+          </div>
+        </div>`;
+      }
+      if(f.type==='sel'){
+        return `<div style="padding:10px 13px;border-bottom:1px solid #111">
+          <div class="mono" style="font-size:9px;color:#333;letter-spacing:.1em;margin-bottom:6px">${f.lbl.toUpperCase()}</div>
+          <select class="log-sel" onchange="setLogSel('${f.id}',this.value)" style="border-color:${c}35;color:${val?c:'#444'}">
+            ${f.opts.map(o=>`<option value="${o.v}"${val===o.v?' selected':''} style="background:#111;color:${o.v?c:'#444'}">${o.l}</option>`).join('')}
+          </select>
+        </div>`;
+      }
+      return '';
+    }).join('');
+
+    div.innerHTML=`
+      <div class="card-hdr" onclick="tog('ls-${sk}','lc-${sk}')">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="cico" style="background:${c}18;border:1px solid ${c}28;font-size:20px">${sec.ic}</div>
+          <div>
+            <div class="dsp" style="font-size:19px;letter-spacing:.06em;line-height:1;color:${c}">${sec.lbl}</div>
+            <div class="mono" style="font-size:10px;color:var(--dim);margin-top:2px">${filled}/${sec.fields.length} registrado${filled!==1?'s':''}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px">
+          ${filled>0?`<div style="width:7px;height:7px;border-radius:50%;background:${c};opacity:.7"></div>`:''}
+          <div class="chev" id="lc-${sk}">▼</div>
+        </div>
+      </div>
+      <div id="ls-${sk}" class="card-body hidden">
+        ${fields}
+        <div style="padding:7px 13px"><span class="mono" style="font-size:9px;color:#1e1e1e">Toca para marcar ✓</span></div>
+      </div>`;
+    cont.appendChild(div);
+  });
+  updateLogSummary();
+}
+
+function toggleChk(fid,sk){
+  const cur=getLogData()[fid]===true;
+  setLogField(fid,!cur);
+  const c=LOG_OPTS[sk].col;
+  const el=document.getElementById('lc-'+fid);
+  const ll=document.getElementById('ll-'+fid);
+  const lm=document.getElementById('lm-'+fid);
+  if(el){el.style.border=`1.5px solid ${!cur?c:'#2a2a2a'}`;el.style.background=!cur?c+'28':'transparent';el.innerHTML=!cur?`<span style="color:${c};font-size:12px">✓</span>`:'';}
+  if(ll)ll.style.color=!cur?'#ccc':'#555';
+  if(lm)lm.style.color=!cur?c:'#222';
+}
+function setLogSel(fid,v){setLogField(fid,v||null)}
+
+// ═══════════════════════════════════════════════════════
+// SHARE
+// ═══════════════════════════════════════════════════════
+function buildReport(){
+  const entries=Object.entries(S.attend).sort();
+  const trained=entries.filter(([,w])=>w&&w!=='rest');
+  const weeks={};
+  trained.forEach(([date,wo])=>{
+    const d=new Date(date);const day=d.getDay();const diff=day===0?-6:1-day;
+    const m=new Date(d);m.setDate(d.getDate()+diff);const wk=isoD(m);
+    if(!weeks[wk])weeks[wk]=[];weeks[wk].push({date,wo});
+  });
+  const we=Object.entries(S.weights).filter(([,v])=>v&&v.trim());
+  let r=`📊 REPORTE DE PROGRESO — BLENDA\n`;
+  r+=`Generado: ${new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'})}\n`;
+  r+=`Plan: ${S.plan} días/semana\n\n`;
+  r+=`━━━ GYM ━━━\n✅ Días entrenados: ${trained.length}\n🛌 Descansos marcados: ${entries.filter(([,w])=>w==='rest').length}\n\n`;
+  Object.entries(weeks).sort().reverse().slice(0,8).forEach(([wk,days])=>{
+    const wd=new Date(wk);const we2=new Date(wk);we2.setDate(we2.getDate()+6);
+    r+=`${fmtS(wd)}–${fmtS(we2)}: ${days.length} día(s) → ${days.map(d=>{const dd=new Date(d.date);return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][dd.getDay()]+'('+d.wo+')'}).join(', ')}\n`;
+  });
+  r+=`\n━━━ PESOS REGISTRADOS ━━━\n${we.length?we.map(([k,v])=>`  ${k}: ${v}kg`).join('\n'):'  Ninguno aún'}\n`;
+  r+=`\n━━━━━━━━━━━━━━━━━━━━━━━━━\n(pega esto en el chat con Claude)`;
+  document.getElementById('share-txt').textContent=r;
+}
+function copyRep(){
+  navigator.clipboard.writeText(document.getElementById('share-txt').textContent).then(()=>{
+    const b=document.getElementById('copy-btn');b.textContent='✓ COPIADO — pégalo en el chat';b.style.background='var(--grn)';b.style.color='#000';
+    setTimeout(()=>{b.textContent='COPIAR REPORTE';b.style.background='#39FF1420';b.style.color='var(--grn)'},2500);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+load();
+buildWarmup();
+buildCal();
+buildLog();
+setPlan(S.plan);
+</script>
+</body>
+</html>
